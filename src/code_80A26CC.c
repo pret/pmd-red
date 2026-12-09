@@ -1112,7 +1112,7 @@ s16 RescueDungeonToScriptDungeonId(s16 _rescueDungId)
 
 s16 sub_80A26CC(s16 r0)
 {
-    return 55 + r0;
+    return SCRIPT_DUNGEON_NORMAL_MAZE_2 + r0;
 }
 
 UNUSED static s16 sub_80A26D8(u8 dungeonID)
