@@ -1087,20 +1087,20 @@ s16 ScriptDungeonIDToRescueDungeonID(s16 scriptDungeonID)
 
 s16 sub_80A2668(s16 a0)
 {
-    if (a0 >= 55 && a0 <= 79)
-        return a0 - 55;
+    if (a0 >= SCRIPT_DUNGEON_NORMAL_MAZE_2 && a0 <= SCRIPT_DUNGEON_SNOW_PATH)
+        return a0 - SCRIPT_DUNGEON_NORMAL_MAZE_2;
 
     return -1;
 }
 
 s16 sub_80A2688(u8 r0)
 {
-    if (r0 >= 75 && r0 < 98)
-        return r0 - 75;
-    if (r0 == 47)
-        return 23;
-    if (r0 == 48)
-        return 24;
+    if (r0 >= DUNGEON_NORMAL_MAZE_2 && r0 < NUM_DUNGEONS)
+        return r0 - DUNGEON_NORMAL_MAZE_2;
+    if (r0 == DUNGEON_ROCK_PATH)
+        return SCRIPT_DUNGEON_ROCK_PATH - SCRIPT_DUNGEON_NORMAL_MAZE_2;
+    if (r0 == DUNGEON_SNOW_PATH)
+        return SCRIPT_DUNGEON_SNOW_PATH - SCRIPT_DUNGEON_NORMAL_MAZE_2;
     return -1;
 }
 
@@ -1121,7 +1121,7 @@ UNUSED static s16 sub_80A26D8(u8 dungeonID)
     s16 counter2;
     const DungeonInfo *temp;
 
-    for (i = 0; i < 83; i++) {
+    for (i = 0; i < SCRIPT_DUNGEON_COUNT; i++) {
         counter2 = i;
         temp = GetScriptDungeonInfo(counter2);
 
