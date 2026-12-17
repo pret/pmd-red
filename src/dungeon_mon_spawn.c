@@ -777,7 +777,7 @@ static void InitEntityFromSpawnInfo(bool8 a0, Entity *entity, struct MonSpawnInf
     entInfo->waiting = 0;
     entInfo->bellyEmpty = FALSE;
     entInfo->unk166 = 0;
-    entInfo->unk1F8 = 0;
+    entInfo->HPFractional = 0;
     entInfo->mobileTurnTimer = 0;
     entInfo->attacking = FALSE;
     entInfo->unk149 = FALSE;
