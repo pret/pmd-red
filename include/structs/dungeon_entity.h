@@ -323,7 +323,7 @@ typedef struct EntityInfo
     /* 0x184 */ Unk_Entity_x184 unk184[4];
     /* 0x1F4 */ s16 numMoveTiles; // Number of tiles to move in a turn. Can be greater than 1 if the user's movement speed is boosted.
     /* 0x1F6 */ s16 notMoving;
-    /* 0x1F8 */ s16 unk1F8;
+    /* 0x1F8 */ s16 HPFractional;
     /* 0x1FA */ s16 mobileTurnTimer; // When a Pokémon can pass through walls in a hallway, this counts up to 200 before the Pokémon turns in a random direction.
     /* 0x1FC */ u32 expGainedInTurn; // Used to accumulate experience when multiple enemies are defeated in one turn.
     /* 0x200 */ u32 statusIcons;

@@ -385,7 +385,7 @@ static void WriteMonster(DataSerializer *seri, Entity *src)
     WriteTilePos(seri, &info->targetPos);
     WriteF24_8(seri, info->unk174);
     WriteU16(seri, info->abilityEffectFlags);
-    WriteS16(seri, info->unk1F8);
+    WriteS16(seri, info->HPFractional);
     WriteS16(seri, info->mobileTurnTimer);
     WriteU32(seri, info->expGainedInTurn);
     WriteMonsterBehavior(seri, info->monsterBehavior);
@@ -738,7 +738,7 @@ void ReadDungeonState(u8 *buffer, u32 bufLen)
     ReadDungeonFloor(&seri);
     ReadDungeonVisibility(&seri);
     ReadDungeonMusic(&seri);
-    //BUG: KECLEON INFINITE MONEY GLITCH. Upon loading a quicksave, the game erroneously re-adds the total value of the items you're planning to sell in Kecleon's shop in ReadDungeonItems, 
+    //BUG: KECLEON INFINITE MONEY GLITCH. Upon loading a quicksave, the game erroneously re-adds the total value of the items you're planning to sell in Kecleon's shop in ReadDungeonItems,
     //which makes Kecleon give the player money whenever the player leaves the shop. Full explaination here: https://github.com/jtjanecek/rogue-rescue-team/issues/4
     #ifdef BUGFIX
     gDungeon->unk644.unk4C = 0; //Proof that unk4C is the correct variable: https://github.com/pret/pmd-red/blob/master/src/dungeon_items.c#L316
@@ -1074,7 +1074,7 @@ static void ReadMonster(DataSerializer *seri, bool8 isTeamMember, s32 index)
     ReadTilePos(seri, &entInfo.targetPos);
     entInfo.unk174 = ReadF24_8(seri);
     entInfo.abilityEffectFlags = ReadU16(seri);
-    entInfo.unk1F8 = ReadS16(seri);
+    entInfo.HPFractional = ReadS16(seri);
     entInfo.mobileTurnTimer = ReadS16(seri);
     entInfo.expGainedInTurn = ReadU32(seri);
     entInfo.monsterBehavior = ReadMonsterBehavior(seri);

@@ -427,10 +427,10 @@ void TickStatusAndHealthRegen(Entity *entity)
             if (regenSpeed < 30)
                 regenSpeed = 30;
 
-            entityInfo->unk1F8 += entityInfo->maxHPStat;
-            while (entityInfo->unk1F8 >= regenSpeed) {
+            entityInfo->HPFractional += entityInfo->maxHPStat;
+            while (entityInfo->HPFractional >= regenSpeed) {
                 entityInfo->HP++;
-                entityInfo->unk1F8 -= regenSpeed;
+                entityInfo->HPFractional -= regenSpeed;
             }
 
             if (entityInfo->HP >= entityInfo->maxHPStat)
